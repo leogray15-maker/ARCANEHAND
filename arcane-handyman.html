@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171717">
+  <meta name="description" content="Arcane Handyman — reliable help with home repairs, flat-pack assembly, painting, garden jobs and odd jobs across Essex. Request a free quote.">
+  <title>Arcane Handyman | Home Repairs & Odd Jobs</title>
+  <style>
+    :root {
+      --ink: #171717;
+      --muted: #66645f;
+      --paper: #f7f6f2;
+      --white: #fff;
+      --accent: #b8ef72;
+      --line: #e6e3dc;
+      --radius: 18px;
+      --shadow: 0 18px 55px rgba(0,0,0,.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar {
+      background: var(--ink); color: #fff; font-size: .86rem;
+      padding: 10px 0;
+    }
+    .topbar-inner { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    .topbar strong { color: var(--accent); font-weight: 650; }
+    header { padding: 22px 0; }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:850; letter-spacing:-.04em; font-size:1.2rem; }
+    .brand-mark {
+      width:38px; height:38px; display:grid; place-items:center;
+      border-radius:12px; background:var(--accent); color:var(--ink); font-weight:950;
+    }
+    .nav-links { display:flex; align-items:center; gap:27px; color:#4e4c47; font-size:.92rem; }
+    .btn {
+      display:inline-flex; justify-content:center; align-items:center; gap:9px;
+      padding:13px 19px; border-radius:999px; background:var(--accent);
+      color:var(--ink); font-weight:800; border:1px solid var(--accent);
+      transition:transform .18s ease, background .18s ease;
+    }
+    .btn:hover { transform:translateY(-2px); background:#c8f58f; }
+    .btn.dark { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .btn.dark:hover { background:#333; }
+    .hero { padding:62px 0 76px; }
+    .hero-grid { display:grid; grid-template-columns:1.12fr .88fr; gap:54px; align-items:center; }
+    .eyebrow {
+      display:inline-flex; align-items:center; gap:8px; color:#55534d;
+      text-transform:uppercase; letter-spacing:.13em; font-size:.73rem; font-weight:800;
+      margin-bottom:20px;
+    }
+    .eyebrow:before { content:""; width:23px; height:2px; background:#86b94a; }
+    h1 { font-size:clamp(3rem, 7vw, 5.7rem); line-height:.98; letter-spacing:-.075em; margin:0 0 24px; max-width:720px; }
+    h1 span { color:#789f43; }
+    .hero-copy { color:var(--muted); font-size:1.1rem; max-width:550px; margin:0 0 28px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; }
+    .micro { color:var(--muted); font-size:.85rem; margin-top:18px; }
+    .visual {
+      min-height:430px; border-radius:28px; background:#22251f; color:#fff;
+      padding:28px; display:flex; flex-direction:column; justify-content:space-between;
+      overflow:hidden; position:relative; box-shadow:var(--shadow);
+    }
+    .visual:before, .visual:after {
+      content:""; position:absolute; border:1px solid rgba(184,239,114,.25);
+      border-radius:50%; width:340px; height:340px; right:-90px; top:30px;
+    }
+    .visual:after { width:240px; height:240px; right:-40px; top:80px; }
+    .visual-top, .visual-bottom { position:relative; z-index:1; }
+    .visual-label { color:#c8d0bd; font-size:.76rem; text-transform:uppercase; letter-spacing:.14em; }
+    .tool-icon { font-size:5rem; margin:40px 0 20px; }
+    .visual h2 { font-size:2.2rem; line-height:1.05; letter-spacing:-.05em; margin:0 0 12px; max-width:300px; }
+    .visual p { color:#c5c8c0; margin:0; max-width:310px; }
+    .visual-bottom { display:flex; justify-content:space-between; align-items:end; gap:12px; }
+    .visual-bottom strong { color:var(--accent); font-size:.9rem; }
+    .section { padding:76px 0; }
+    .section.white { background:var(--white); }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:32px; }
+    .section-head h2 { font-size:clamp(2rem,4vw,3.3rem); line-height:1; letter-spacing:-.06em; margin:0; }
+    .section-head p { color:var(--muted); max-width:390px; margin:0; }
+    .services { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .service {
+      background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+      padding:24px; min-height:190px;
+    }
+    .white .service { background:var(--paper); }
+    .service .num { color:#789f43; font-weight:850; font-size:.78rem; letter-spacing:.1em; }
+    .service h3 { margin:22px 0 8px; font-size:1.2rem; letter-spacing:-.03em; }
+    .service p { margin:0; color:var(--muted); font-size:.94rem; }
+    .band {
+      background:var(--accent); border-radius:24px; padding:35px 38px;
+      display:flex; justify-content:space-between; align-items:center; gap:25px;
+    }
+    .band h2 { margin:0 0 7px; font-size:clamp(1.7rem,3vw,2.5rem); letter-spacing:-.055em; }
+    .band p { margin:0; color:#3f4b32; }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:25px; }
+    .step { border-top:1px solid var(--line); padding-top:18px; }
+    .step b { color:#789f43; font-size:.78rem; letter-spacing:.1em; }
+    .step h3 { margin:12px 0 7px; font-size:1.15rem; }
+    .step p { margin:0; color:var(--muted); font-size:.94rem; }
+    .contact-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:50px; align-items:start; }
+    .contact-copy h2 { font-size:clamp(2.3rem,5vw,4rem); line-height:.98; letter-spacing:-.07em; margin:0 0 18px; }
+    .contact-copy p { color:var(--muted); max-width:390px; }
+    .contact-details { margin-top:28px; display:grid; gap:12px; color:#4e4c47; font-size:.94rem; }
+    .form-card { background:#fff; padding:28px; border-radius:22px; box-shadow:var(--shadow); }
+    label { display:block; font-size:.84rem; font-weight:750; margin:0 0 7px; }
+    input, textarea, select {
+      width:100%; border:1px solid var(--line); border-radius:11px; padding:13px 14px;
+      background:#fbfaf7; font:inherit; color:var(--ink); outline:none; margin-bottom:16px;
+    }
+    input:focus, textarea:focus, select:focus { border-color:#91bd57; box-shadow:0 0 0 3px rgba(145,189,87,.15); }
+    textarea { min-height:112px; resize:vertical; }
+    .form-note { color:var(--muted); font-size:.78rem; margin:12px 0 0; }
+    footer { background:var(--ink); color:#fff; padding:28px 0; }
+    .footer-inner { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; color:#bdbdb7; font-size:.84rem; }
+    .footer-inner strong { color:#fff; }
+    @media (max-width:800px) {
+      .hero-grid, .contact-grid { grid-template-columns:1fr; gap:32px; }
+      .visual { min-height:340px; }
+      .services { grid-template-columns:repeat(2,1fr); }
+      .section-head { display:block; }
+      .section-head p { margin-top:14px; }
+      .nav-links { display:none; }
+    }
+    @media (max-width:540px) {
+      .wrap { width:min(100% - 28px, 1120px); }
+      .hero { padding:38px 0 54px; }
+      .services, .steps { grid-template-columns:1fr; }
+      .section { padding:55px 0; }
+      .band { padding:26px; align-items:flex-start; flex-direction:column; }
+      .form-card { padding:21px; }
+      .topbar-inner { font-size:.78rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- QUICK SETUP: replace the email address in the script below and update your service area. -->
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <span><strong>Arcane Handyman</strong> · Practical help for your home</span>
+      <span>Based in Essex · Free, no-obligation quotes</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="Arcane Handyman home">
+        <span class="brand-mark">A</span><span>ARCANE <span style="font-weight:500">HANDYMAN</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#how">How it works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn" href="#contact">Get a free quote <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Local help · Straightforward service</div>
+          <h1>Small jobs.<br><span>Done properly.</span></h1>
+          <p class="hero-copy">Need a hand with repairs, furniture assembly, painting or those jobs you've been putting off? Arcane Handyman offers practical help around the home, with clear communication and quotes before work begins.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#contact">Tell me what you need <span aria-hidden="true">→</span></a>
+            <a class="btn dark" href="#services">View services</a>
+          </div>
+          <p class="micro">Free quotes · Friendly, reliable help · Local Essex service</p>
+        </div>
+        <div class="visual" aria-label="Arcane Handyman introduction">
+          <div class="visual-top">
+            <div class="visual-label">The practical stuff, taken care of</div>
+            <div class="tool-icon" aria-hidden="true">🔧</div>
+            <h2>A little help can make a big difference.</h2>
+            <p>From the quick fixes to the weekend jobs, let’s get your list moving.</p>
+          </div>
+          <div class="visual-bottom">
+            <span class="visual-label">ARCANE / HOME SERVICES</span>
+            <strong>ESSEX & SURROUNDING AREAS</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>What can I help with?</h2>
+          <p>Not sure whether your job is on the list? Send a quick description or photo and ask. I’ll let you know if it’s something I can take on.</p>
+        </div>
+        <div class="services">
+          <article class="service"><div class="num">01 / REPAIRS</div><h3>General repairs</h3><p>Minor household fixes, adjustments, handles, hinges and everyday maintenance.</p></article>
+          <article class="service"><div class="num">02 / ASSEMBLY</div><h3>Flat-pack furniture</h3><p>Beds, wardrobes, desks, shelves and other furniture assembly.</p></article>
+          <article class="service"><div class="num">03 / WALLS & ROOMS</div><h3>Painting & decorating</h3><p>Touch-ups, fresh coats and small decorating jobs to smarten up a space.</p></article>
+          <article class="service"><div class="num">04 / FITTINGS</div><h3>Shelves & fittings</h3><p>Putting up shelves, pictures, curtain poles and suitable household fittings.</p></article>
+          <article class="service"><div class="num">05 / OUTDOORS</div><h3>Garden odd jobs</h3><p>Basic garden tidying, clearing and general outdoor maintenance.</p></article>
+          <article class="service"><div class="num">06 / THE TO-DO LIST</div><h3>Odd jobs</h3><p>Those smaller jobs around the house that you haven't had the time to get around to.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="band">
+          <div><h2>Got a job that needs doing?</h2><p>Describe it, share a photo if useful, and get a straightforward quote.</p></div>
+          <a class="btn dark" href="#contact">Request a quote <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Simple from start to finish.</h2>
+          <p>No complicated process. Just a clear conversation about the job and what it will take.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><b>STEP 01</b><h3>Tell me about it</h3><p>Send the details, your area and any useful photos of the job.</p></div>
+          <div class="step"><b>STEP 02</b><h3>Get a quote</h3><p>I'll confirm whether I can help and discuss the price before anything is agreed.</p></div>
+          <div class="step"><b>STEP 03</b><h3>Arrange a time</h3><p>If you're happy with the quote, we'll agree a suitable time to get it sorted.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <div class="eyebrow">Let's get it sorted</div>
+          <h2>Tell me what needs doing.</h2>
+          <p>Use the form to prepare a quote request. It will open your email app with the details filled in, ready for you to send.</p>
+          <div class="contact-details">
+            <div>📍 <strong>Service area:</strong> Essex and nearby areas</div>
+            <div>🧾 <strong>Quotes:</strong> Free and no-obligation</div>
+            <div>🛠️ <strong>Work:</strong> Agreed before starting</div>
+          </div>
+        </div>
+        <form class="form-card" id="quoteForm">
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" placeholder="Name" required>
+          <label for="area">Your area / postcode</label>
+          <input id="area" name="area" autocomplete="postal-code" placeholder="e.g. Braintree" required>
+          <label for="job">What needs doing?</label>
+          <select id="job" name="job">
+            <option>General repairs</option>
+            <option>Flat-pack furniture assembly</option>
+            <option>Painting & decorating</option>
+            <option>Shelves & household fittings</option>
+            <option>Garden odd jobs</option>
+            <option>Other / multiple jobs</option>
+          </select>
+          <label for="details">A few details</label>
+          <textarea id="details" name="details" placeholder="Describe the job, when you'd ideally like it done, and anything else useful."></textarea>
+          <label for="contact">Best contact number</label>
+          <input id="contact" name="contact" type="tel" autocomplete="tel" placeholder="Your phone number">
+          <button class="btn" type="submit" style="width:100%;cursor:pointer;font:inherit;">Prepare quote request <span aria-hidden="true">→</span></button>
+          <p class="form-note">Your email app will open so you can review and send the request. No details are stored on this website.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span><strong>ARCANE HANDYMAN</strong> · Practical help, done properly.</span>
+      <span>Essex, UK · © <span id="year"></span> Arcane Handyman</span>
+    </div>
+  </footer>
+
+  <script>
+    // CHANGE THIS to the email address you want quote requests sent to.
+    const BUSINESS_EMAIL = "YOUR-EMAIL@example.com";
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("quoteForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const data = new FormData(this);
+      const subject = encodeURIComponent("Arcane Handyman — quote request");
+      const body = encodeURIComponent(
+        "New quote request\n\n" +
+        "Name: " + data.get("name") + "\n" +
+        "Area / postcode: " + data.get("area") + "\n" +
+        "Job: " + data.get("job") + "\n" +
+        "Details: " + (data.get("details") || "Not provided") + "\n" +
+        "Contact number: " + (data.get("contact") || "Not provided")
+      );
+      window.location.href = "mailto:" + BUSINESS_EMAIL + "?subject=" + subject + "&body=" + body;
+    });
+  </script>
+</body>
+</html>
